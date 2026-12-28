@@ -1,0 +1,55 @@
+{
+  "name": "redenim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web -c blue,green \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run db:generate && npm run build -w backend && npm run build -w frontend",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:seed": "tsx database/seed.ts",
+    "db:clear-demo": "tsx database/clear-demo.ts",
+    "admin:create": "tsx database/create-admin.ts",
+    "typecheck": "tsc --noEmit -p backend && npm run typecheck -w frontend",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "setup": "node tools/setup-env.mjs",
+    "db:backup": "tsx tools/backup.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^17.0.0",
+    "prisma": "^7.10.1",
+    "tsx": "^4.20.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "@types/supertest": "^6.0.3",
+    "concurrently": "^9.2.0",
+    "mariadb": "^3.4.5",
+    "supertest": "^7.1.0",
+    "typescript": "^5.9.0",
+    "vitest": "^4.0.0",
+    "prettier": "^3.6.0",
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "effect": "^3.22.1",
+    "mysql2": "^3.24.7"
+  }
+}

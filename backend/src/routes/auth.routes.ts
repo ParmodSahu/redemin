@@ -1,0 +1,22 @@
+import { Router } from 'express';
+import * as c from '../controllers/auth.controller.js';
+import { requireAdmin, requireUser } from '../middleware/auth.js';
+import { authLimit, emailLimit } from '../middleware/limits.js';
+
+export const authRoutes = Router();
+authRoutes.get('/csrf', c.csrf);
+authRoutes.get('/session', c.session);
+authRoutes.post('/register', emailLimit, c.register);
+authRoutes.post('/login', authLimit, c.login);
+authRoutes.post('/refresh', c.refresh);
+authRoutes.post('/logout', c.logout);
+authRoutes.post('/verify-email', authLimit, c.verifyEmail);
+authRoutes.post('/forgot-password', emailLimit, c.forgot);
+authRoutes.post('/reset-password', authLimit, c.reset);
+authRoutes.post('/change-password', requireUser, authLimit, c.changePassword);
+authRoutes.put('/profile', requireUser, c.updateProfile);
+authRoutes.get('/google', c.googleStart);
+authRoutes.get('/google/callback', authLimit, c.googleCallback);
+authRoutes.post('/two-factor/begin', requireAdmin, c.totpBegin);
+authRoutes.post('/two-factor/enable', requireAdmin, authLimit, c.totpEnable);
+authRoutes.post('/two-factor/disable', requireAdmin, authLimit, c.totpDisable);

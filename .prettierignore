@@ -1,0 +1,8 @@
+node_modules
+dist
+.next*
+backend/src/generated
+package-lock.json
+database/migrations
+*.md
+frontend/next-env.d.ts

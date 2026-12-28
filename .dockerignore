@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/.next*
+.env
+.git
+backend/uploads
+backend/.outbox
+backend/src/generated
+backups
+test-results
+playwright-report
